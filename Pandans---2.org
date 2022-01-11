@@ -1,0 +1,265 @@
+#!/usr/bin/env python
+# coding: utf-8
+
+# In[1]:
+
+
+import numpy as np
+import pandas as pd
+
+
+# In[2]:
+
+
+from numpy.random import randn
+
+
+# In[3]:
+
+
+np.random.seed(101)
+
+
+# In[4]:
+
+
+df = pd.DataFrame(randn(5,4),['A','B','C','D','E'], ['W','X','Y','Z'])
+
+
+# In[5]:
+
+
+df
+
+
+# In[7]:
+
+
+df > 0
+
+
+# In[8]:
+
+
+pd.DataFrame(randn(5,4))
+
+
+# In[9]:
+
+
+booldf = df > 0
+
+
+# In[10]:
+
+
+booldf
+
+
+# In[11]:
+
+
+df[booldf]
+
+
+# In[12]:
+
+
+df[df>0]
+
+
+# In[13]:
+
+
+df
+
+
+# In[14]:
+
+
+df['W']>0
+
+
+# In[15]:
+
+
+df['W']
+
+
+# In[17]:
+
+
+df[df['W']>0] # only get back true rows
+
+
+# In[18]:
+
+
+df
+
+
+# In[19]:
+
+
+df[df['Z']<0]
+
+
+# In[21]:
+
+
+df[df['Z']>0]
+
+
+# In[22]:
+
+
+resultdf = df[df['W']>0]
+
+
+# In[23]:
+
+
+resultdf['X']
+
+
+# In[24]:
+
+
+df[df['W']>0]['X']
+
+
+# In[26]:
+
+
+df[df['W']>0][['Y','Z']] # need double bracket
+
+
+# In[35]:
+
+
+boolser = df['W']>0
+result = df[boolser]
+mycols = ['Y','X']
+result[mycols]
+
+
+# In[32]:
+
+
+boolser
+
+result
+# In[33]:
+
+
+result
+
+
+# In[37]:
+
+
+result[mycols]
+
+
+# In[39]:
+
+
+df[(df['W']>0) and (df['Y'])]
+
+
+# In[40]:
+
+
+True and False
+
+
+# In[41]:
+
+
+True and True
+
+
+# In[42]:
+
+
+df[(df['W']>0) & (df['Y']>1)] # and operator for pandas
+# You cannot use and operator. "and" and "or" operator"just compare single boolean values
+
+
+# In[43]:
+
+
+df[(df['W']>0) | (df['Y']>1)] # or operator for pandas
+
+
+# In[44]:
+
+
+df
+
+
+# In[46]:
+
+
+df.reset_index() # reset row index
+
+
+# In[47]:
+
+
+df
+
+
+# In[48]:
+
+
+newind = 'CA NY WY OR CO'.split()
+
+
+# In[49]:
+
+
+newind
+
+
+# In[50]:
+
+
+df['States'] = newind
+
+
+# In[51]:
+
+
+df
+
+
+# In[53]:
+
+
+df.set_index('States')
+
+
+# In[54]:
+
+
+df
+
+
+# In[55]:
+
+
+df.drop('States', axis=1, inplace=True)
+
+
+# In[56]:
+
+
+df
+
+
+# In[ ]:
+
+
+
+
